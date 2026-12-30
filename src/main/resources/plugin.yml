@@ -1,0 +1,19 @@
+name: Jobs
+version: ${version}
+main: dev.jobs.Jobs
+api-version: '1.21'
+author: yoezequiel
+description: Trabajos dinámicos con mercado, rachas, encargos, momentos especiales, talentos y objetivo comunitario.
+softdepend: [Vault, VaultUnlocked, PlaceholderAPI]
+commands:
+  trabajos:
+    description: Abre el menú de trabajos.
+    usage: /trabajos
+    aliases: [jobs, trabajo]
+permissions:
+  jobs.use:
+    description: Usar los trabajos.
+    default: true
+  jobs.admin:
+    description: Recargar, cambiar niveles y saltear la espera para cambiar de trabajo.
+    default: op

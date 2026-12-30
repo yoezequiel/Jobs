@@ -1,0 +1,53 @@
+# Objetivo semanal de todo el servidor. Cada semana (lunes) se elige uno al azar.
+# Si se cumple: todos cobran x"multiplicador" durante "horas", y quien aportó al menos "minimo-aporte"
+# recibe el premio (si estaba desconectado, al entrar).
+recompensa:
+  multiplicador: 1.5
+  horas: 48
+  minimo-aporte: 50
+  dinero: 50
+  items: ["EXPERIENCE_BOTTLE 16", "GOLDEN_APPLE 2"]
+
+objetivos:
+  excavacion:
+    nombre: {es: "Gran excavación", en: "Great dig"}
+    descripcion: {es: "Minen 2.500 minerales entre todos", en: "Mine 2,500 ores together"}
+    trabajo: minero
+    accion: romper
+    objetivos: ["*_ORE", ANCIENT_DEBRIS]
+    cantidad: 2500
+  bosque:
+    nombre: {es: "Madera para el pueblo", en: "Wood for the village"}
+    descripcion: {es: "Talen 8.000 troncos entre todos", en: "Chop 8,000 logs together"}
+    trabajo: lenador
+    accion: romper
+    objetivos: ["*_LOG", CRIMSON_STEM, WARPED_STEM]
+    cantidad: 8000
+  cosecha:
+    nombre: {es: "Gran cosecha", en: "Great harvest"}
+    descripcion: {es: "Cosechen 10.000 cultivos entre todos", en: "Harvest 10,000 crops together"}
+    trabajo: granjero
+    accion: cosechar
+    objetivos: ["*"]
+    cantidad: 10000
+  caceria:
+    nombre: {es: "Noche de cacería", en: "Hunting night"}
+    descripcion: {es: "Cacen 2.500 monstruos entre todos", en: "Hunt 2,500 monsters together"}
+    trabajo: cazador
+    accion: matar
+    objetivos: ["*"]
+    cantidad: 2500
+  pesca:
+    nombre: {es: "Temporada de pesca", en: "Fishing season"}
+    descripcion: {es: "Pesquen 1.000 veces entre todos", en: "Fish 1,000 times together"}
+    trabajo: pescador
+    accion: pescar
+    objetivos: ["*"]
+    cantidad: 1000
+  obra:
+    nombre: {es: "Obra pública", en: "Public works"}
+    descripcion: {es: "Construyan 15.000 bloques entre todos", en: "Build 15,000 blocks together"}
+    trabajo: constructor
+    accion: colocar
+    objetivos: ["*"]
+    cantidad: 15000

@@ -1,0 +1,471 @@
+# Trabajos / Jobs. Los textos pueden ser uno solo o uno por idioma: {es: "...", en: "..."}.
+# "alias": otros nombres que acepta el comando (por ejemplo /jobs join miner).
+# Cada pago es [dinero, experiencia]. Se aceptan comodines: "*_LOG" = todos los troncos.
+# Acciones: romper, cosechar (cultivos maduros), colocar (paga si sigue en pie), matar, pescar, criar.
+#
+# Talentos: cada escalón (nivel) tiene dos opciones, a y b; el jugador elige una y queda hasta prestigiar.
+# Tipos: POCION (efecto, nivel, segundos), DOBLE_DROP (probabilidad, objetivos), MAS_DINERO (porcentaje),
+#        MAS_XP (porcentaje), MAS_MOMENTOS (porcentaje), PESCA_RAPIDA (porcentaje), MENOS_HAMBRE (probabilidad).
+#
+# Momento: probabilidad en % por acción. recompensas: "MATERIAL cantidad probabilidad%".
+
+trabajos:
+  minero:
+    nombre: {es: "<#b0bec5>⛏ Minero", en: "<#b0bec5>⛏ Miner"}
+    alias: [miner, mining]
+    simbolo: "⛏"
+    color: "#b0bec5"
+    icono: IRON_PICKAXE
+    particula-maestro: ELECTRIC_SPARK
+    descripcion:
+      es:
+        - "<gray>Picá piedra y minerales bajo tierra."
+      en:
+        - "<gray>Mine stone and ores underground."
+    pagos:
+      romper:
+        STONE: [0.015, 2]
+        DEEPSLATE: [0.02, 2.5]
+        ANDESITE: [0.01, 1.5]
+        DIORITE: [0.01, 1.5]
+        GRANITE: [0.01, 1.5]
+        TUFF: [0.01, 1.5]
+        NETHERRACK: [0.003, 0.4]
+        COAL_ORE: [0.4, 8]
+        DEEPSLATE_COAL_ORE: [0.45, 9]
+        COPPER_ORE: [0.25, 6]
+        DEEPSLATE_COPPER_ORE: [0.3, 7]
+        IRON_ORE: [0.7, 12]
+        DEEPSLATE_IRON_ORE: [0.75, 13]
+        GOLD_ORE: [1, 16]
+        DEEPSLATE_GOLD_ORE: [1.1, 17]
+        REDSTONE_ORE: [0.4, 10]
+        DEEPSLATE_REDSTONE_ORE: [0.45, 11]
+        LAPIS_ORE: [0.7, 14]
+        DEEPSLATE_LAPIS_ORE: [0.75, 15]
+        DIAMOND_ORE: [5, 60]
+        DEEPSLATE_DIAMOND_ORE: [5.5, 65]
+        EMERALD_ORE: [5, 60]
+        DEEPSLATE_EMERALD_ORE: [5.5, 65]
+        NETHER_QUARTZ_ORE: [0.3, 6]
+        NETHER_GOLD_ORE: [0.3, 5]
+        ANCIENT_DEBRIS: [12, 120]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Prisa minera", en: "<yellow>Mining Haste"}, tipo: POCION, efecto: haste, nivel: 0, segundos: 6, icono: GOLDEN_PICKAXE,
+            descripcion: {es: ["<gray>Prisa I mientras picás."], en: ["<gray>Haste I while mining."]}}
+        b: {nombre: {es: "<yellow>Ojo para el carbón", en: "<yellow>Eye for Coal"}, tipo: DOBLE_DROP, probabilidad: 15, icono: COAL,
+            objetivos: [COAL_ORE, DEEPSLATE_COAL_ORE], descripcion: {es: ["<gray>15% de doble drop de carbón."], en: ["<gray>15% double coal drops."]}}
+      20:
+        a: {nombre: {es: "<yellow>Cobre fácil", en: "<yellow>Easy Copper"}, tipo: DOBLE_DROP, probabilidad: 12, icono: RAW_COPPER,
+            objetivos: [COPPER_ORE, DEEPSLATE_COPPER_ORE], descripcion: {es: ["<gray>12% de doble drop de cobre."], en: ["<gray>12% double copper drops."]}}
+        b: {nombre: {es: "<yellow>Pulmones de piedra", en: "<yellow>Stone Lungs"}, tipo: MENOS_HAMBRE, probabilidad: 25, icono: BREAD,
+            descripcion: {es: ["<gray>25% menos hambre mientras trabajás."], en: ["<gray>25% less hunger while working."]}}
+      30:
+        a: {nombre: {es: "<yellow>Olfato de vetas", en: "<yellow>Vein Sense"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: AMETHYST_SHARD,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Veta rica<gray>."], en: ["<gray>50% more chance of <gold>Rich Vein<gray>."]}}
+        b: {nombre: {es: "<yellow>Sueldo de capataz", en: "<yellow>Foreman's Pay"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero minando."], en: ["<gray>+10% money from mining."]}}
+      40:
+        a: {nombre: {es: "<yellow>Ojos de túnel", en: "<yellow>Tunnel Eyes"}, tipo: POCION, efecto: night_vision, nivel: 0, segundos: 20, icono: ENDER_EYE,
+            descripcion: {es: ["<gray>Visión nocturna mientras picás."], en: ["<gray>Night vision while mining."]}}
+        b: {nombre: {es: "<yellow>Hierro y oro", en: "<yellow>Iron and Gold"}, tipo: DOBLE_DROP, probabilidad: 8, icono: RAW_IRON,
+            objetivos: [IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE], descripcion: {es: ["<gray>8% de doble drop de hierro y oro."], en: ["<gray>8% double iron and gold drops."]}}
+      50:
+        a: {nombre: {es: "<gold>Prisa del maestro", en: "<gold>Master's Haste"}, tipo: POCION, efecto: haste, nivel: 1, segundos: 6, icono: NETHERITE_PICKAXE,
+            descripcion: {es: ["<gray>Prisa II mientras picás."], en: ["<gray>Haste II while mining."]}}
+        b: {nombre: {es: "<gold>Fortuna del maestro", en: "<gold>Master's Fortune"}, tipo: DOBLE_DROP, probabilidad: 5, icono: DIAMOND,
+            objetivos: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE], descripcion: {es: ["<gray>5% de doble drop de diamante y esmeralda."], en: ["<gray>5% double diamond and emerald drops."]}}
+    momento:
+      nombre: {es: "<gold>✦ Veta rica", en: "<gold>✦ Rich Vein"}
+      mensaje: {es: "<yellow>Pagás el triple durante 30 segundos", en: "<yellow>Triple pay for 30 seconds"}
+      probabilidad: 0.3
+      segundos: 30
+      multiplicador: 3
+      particula: WAX_ON
+      sonido: block.amethyst_block.chime
+      recompensas: ["RAW_IRON 3 50", "RAW_GOLD 2 30", "DIAMOND 1 5"]
+    bonus-del-dia:
+      - {nombre: {es: "Cobre", en: "Copper"}, objetivos: [COPPER_ORE, DEEPSLATE_COPPER_ORE]}
+      - {nombre: {es: "Hierro", en: "Iron"}, objetivos: [IRON_ORE, DEEPSLATE_IRON_ORE]}
+      - {nombre: {es: "Carbón", en: "Coal"}, objetivos: [COAL_ORE, DEEPSLATE_COAL_ORE]}
+      - {nombre: {es: "Oro", en: "Gold"}, objetivos: [GOLD_ORE, DEEPSLATE_GOLD_ORE, NETHER_GOLD_ORE]}
+      - {nombre: {es: "Redstone y lapislázuli", en: "Redstone and lapis"}, objetivos: [REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE]}
+      - {nombre: {es: "Piedra", en: "Stone"}, objetivos: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF]}
+
+  lenador:
+    nombre: {es: "<#a1887f>♣ Leñador", en: "<#a1887f>♣ Lumberjack"}
+    alias: [lumberjack, leñador, woodcutter]
+    simbolo: "♣"
+    color: "#a1887f"
+    icono: IRON_AXE
+    particula-maestro: CHERRY_LEAVES
+    descripcion:
+      es:
+        - "<gray>Talá árboles de cualquier tipo."
+      en:
+        - "<gray>Chop down any kind of tree."
+    pagos:
+      romper:
+        "*_LOG": [0.08, 3]
+        CRIMSON_STEM: [0.08, 3]
+        WARPED_STEM: [0.08, 3]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Hacha ligera", en: "<yellow>Light Axe"}, tipo: POCION, efecto: haste, nivel: 0, segundos: 6, icono: GOLDEN_AXE,
+            descripcion: {es: ["<gray>Prisa I mientras talás."], en: ["<gray>Haste I while chopping."]}}
+        b: {nombre: {es: "<yellow>Aprendiz atento", en: "<yellow>Keen Apprentice"}, tipo: MAS_XP, porcentaje: 10, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+10% de experiencia de leñador."], en: ["<gray>+10% lumberjack experience."]}}
+      20:
+        a: {nombre: {es: "<yellow>Buen corte", en: "<yellow>Clean Cut"}, tipo: DOBLE_DROP, probabilidad: 15, icono: OAK_LOG,
+            objetivos: ["*_LOG", CRIMSON_STEM, WARPED_STEM], descripcion: {es: ["<gray>15% de doble drop de troncos."], en: ["<gray>15% double log drops."]}}
+        b: {nombre: {es: "<yellow>Aire de bosque", en: "<yellow>Forest Air"}, tipo: MENOS_HAMBRE, probabilidad: 25, icono: APPLE,
+            descripcion: {es: ["<gray>25% menos hambre mientras trabajás."], en: ["<gray>25% less hunger while working."]}}
+      30:
+        a: {nombre: {es: "<yellow>Buscador de oro", en: "<yellow>Gold Seeker"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: GOLDEN_APPLE,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Árbol dorado<gray>."], en: ["<gray>50% more chance of <gold>Golden Tree<gray>."]}}
+        b: {nombre: {es: "<yellow>Contrato forestal", en: "<yellow>Forestry Contract"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero talando."], en: ["<gray>+10% money from chopping."]}}
+      40:
+        a: {nombre: {es: "<yellow>Pies ligeros", en: "<yellow>Light Feet"}, tipo: POCION, efecto: speed, nivel: 0, segundos: 6, icono: FEATHER,
+            descripcion: {es: ["<gray>Velocidad I mientras talás."], en: ["<gray>Speed I while chopping."]}}
+        b: {nombre: {es: "<yellow>Leña de sobra", en: "<yellow>Plenty of Wood"}, tipo: DOBLE_DROP, probabilidad: 25, icono: SPRUCE_LOG,
+            objetivos: ["*_LOG", CRIMSON_STEM, WARPED_STEM], descripcion: {es: ["<gray>25% de doble drop de troncos."], en: ["<gray>25% double log drops."]}}
+      50:
+        a: {nombre: {es: "<gold>Hacha del maestro", en: "<gold>Master's Axe"}, tipo: POCION, efecto: haste, nivel: 1, segundos: 6, icono: NETHERITE_AXE,
+            descripcion: {es: ["<gray>Prisa II mientras talás."], en: ["<gray>Haste II while chopping."]}}
+        b: {nombre: {es: "<gold>Maderero", en: "<gold>Timber Baron"}, tipo: MAS_DINERO, porcentaje: 15, icono: GOLD_INGOT,
+            descripcion: {es: ["<gray>+15% de dinero talando."], en: ["<gray>+15% money from chopping."]}}
+    momento:
+      nombre: {es: "<gold>✦ Árbol dorado", en: "<gold>✦ Golden Tree"}
+      mensaje: {es: "<yellow>Triple pago y doble drop durante 25 segundos", en: "<yellow>Triple pay and double drops for 25 seconds"}
+      probabilidad: 0.5
+      segundos: 25
+      multiplicador: 3
+      doble-drop: true
+      particula: HAPPY_VILLAGER
+      sonido: block.note_block.chime
+      recompensas: ["APPLE 3 60", "GOLDEN_APPLE 1 10"]
+    bonus-del-dia:
+      - {nombre: {es: "Roble", en: "Oak"}, objetivos: [OAK_LOG]}
+      - {nombre: {es: "Abeto", en: "Spruce"}, objetivos: [SPRUCE_LOG]}
+      - {nombre: {es: "Abedul", en: "Birch"}, objetivos: [BIRCH_LOG]}
+      - {nombre: {es: "Jungla", en: "Jungle"}, objetivos: [JUNGLE_LOG]}
+      - {nombre: {es: "Acacia", en: "Acacia"}, objetivos: [ACACIA_LOG]}
+      - {nombre: {es: "Roble oscuro", en: "Dark oak"}, objetivos: [DARK_OAK_LOG]}
+      - {nombre: {es: "Cerezo", en: "Cherry"}, objetivos: [CHERRY_LOG]}
+      - {nombre: {es: "Mangle", en: "Mangrove"}, objetivos: [MANGROVE_LOG]}
+
+  granjero:
+    nombre: {es: "<#9ccc65>☘ Granjero", en: "<#9ccc65>☘ Farmer"}
+    alias: [farmer, farming]
+    simbolo: "☘"
+    color: "#9ccc65"
+    icono: IRON_HOE
+    particula-maestro: HAPPY_VILLAGER
+    descripcion:
+      es:
+        - "<gray>Cosechá cultivos maduros y criá animales."
+      en:
+        - "<gray>Harvest ripe crops and breed animals."
+    pagos:
+      cosechar:
+        WHEAT: [0.06, 2]
+        CARROTS: [0.06, 2]
+        POTATOES: [0.06, 2]
+        BEETROOTS: [0.06, 2]
+        NETHER_WART: [0.06, 2]
+        COCOA: [0.06, 2]
+        TORCHFLOWER_CROP: [0.1, 3]
+        PITCHER_CROP: [0.1, 3]
+      romper:
+        MELON: [0.08, 2.5]
+        PUMPKIN: [0.08, 2.5]
+        SUGAR_CANE: [0.02, 0.7]
+      criar:
+        COW: [0.05, 3]
+        PIG: [0.05, 3]
+        SHEEP: [0.05, 3]
+        CHICKEN: [0.05, 3]
+        RABBIT: [0.05, 3]
+        GOAT: [0.05, 3]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Mano verde", en: "<yellow>Green Thumb"}, tipo: DOBLE_DROP, probabilidad: 15, icono: WHEAT,
+            objetivos: [WHEAT, CARROTS, POTATOES, BEETROOTS], descripcion: {es: ["<gray>15% de doble cosecha."], en: ["<gray>15% double harvest."]}}
+        b: {nombre: {es: "<yellow>Paso de campo", en: "<yellow>Field Stride"}, tipo: POCION, efecto: speed, nivel: 0, segundos: 6, icono: LEATHER_BOOTS,
+            descripcion: {es: ["<gray>Velocidad I mientras cosechás."], en: ["<gray>Speed I while harvesting."]}}
+      20:
+        a: {nombre: {es: "<yellow>Panza llena", en: "<yellow>Full Belly"}, tipo: MENOS_HAMBRE, probabilidad: 30, icono: BREAD,
+            descripcion: {es: ["<gray>30% menos hambre mientras trabajás."], en: ["<gray>30% less hunger while working."]}}
+        b: {nombre: {es: "<yellow>Aprendiz de campo", en: "<yellow>Field Apprentice"}, tipo: MAS_XP, porcentaje: 10, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+10% de experiencia de granjero."], en: ["<gray>+10% farmer experience."]}}
+      30:
+        a: {nombre: {es: "<yellow>Buena temporada", en: "<yellow>Good Season"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: GOLDEN_CARROT,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Cosecha perfecta<gray>."], en: ["<gray>50% more chance of <gold>Perfect Harvest<gray>."]}}
+        b: {nombre: {es: "<yellow>Puesto en la feria", en: "<yellow>Market Stall"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero en el campo."], en: ["<gray>+10% money from farming."]}}
+      40:
+        a: {nombre: {es: "<yellow>Huerta grande", en: "<yellow>Big Garden"}, tipo: DOBLE_DROP, probabilidad: 20, icono: MELON_SLICE,
+            objetivos: [MELON, PUMPKIN, SUGAR_CANE, NETHER_WART, COCOA], descripcion: {es: ["<gray>20% de doble drop de melón, calabaza,", "<gray>caña, verruga y cacao."], en: ["<gray>20% double drops of melon, pumpkin,", "<gray>sugar cane, nether wart and cocoa."]}}
+        b: {nombre: {es: "<yellow>Siempre lleno", en: "<yellow>Always Full"}, tipo: MENOS_HAMBRE, probabilidad: 50, icono: COOKED_BEEF,
+            descripcion: {es: ["<gray>50% menos hambre mientras trabajás."], en: ["<gray>50% less hunger while working."]}}
+      50:
+        a: {nombre: {es: "<gold>Cosecha del maestro", en: "<gold>Master's Harvest"}, tipo: DOBLE_DROP, probabilidad: 25, icono: HAY_BLOCK,
+            objetivos: [WHEAT, CARROTS, POTATOES, BEETROOTS], descripcion: {es: ["<gray>25% de doble cosecha."], en: ["<gray>25% double harvest."]}}
+        b: {nombre: {es: "<gold>Estanciero", en: "<gold>Rancher"}, tipo: MAS_DINERO, porcentaje: 15, icono: GOLD_INGOT,
+            descripcion: {es: ["<gray>+15% de dinero en el campo."], en: ["<gray>+15% money from farming."]}}
+    momento:
+      nombre: {es: "<gold>✦ Cosecha perfecta", en: "<gold>✦ Perfect Harvest"}
+      mensaje: {es: "<yellow>Doble pago y doble cosecha durante 30 segundos", en: "<yellow>Double pay and double harvest for 30 seconds"}
+      probabilidad: 0.4
+      segundos: 30
+      multiplicador: 2
+      doble-drop: true
+      particula: COMPOSTER
+      sonido: block.note_block.bell
+      recompensas: ["BONE_MEAL 16 70", "GOLDEN_CARROT 4 30"]
+    bonus-del-dia:
+      - {nombre: {es: "Trigo", en: "Wheat"}, objetivos: [WHEAT]}
+      - {nombre: {es: "Zanahorias", en: "Carrots"}, objetivos: [CARROTS]}
+      - {nombre: {es: "Papas", en: "Potatoes"}, objetivos: [POTATOES]}
+      - {nombre: {es: "Remolachas", en: "Beetroots"}, objetivos: [BEETROOTS]}
+      - {nombre: {es: "Melones y calabazas", en: "Melons and pumpkins"}, objetivos: [MELON, PUMPKIN]}
+
+  cazador:
+    nombre: {es: "<#ef5350>⚔ Cazador", en: "<#ef5350>⚔ Hunter"}
+    alias: [hunter, hunting]
+    simbolo: "⚔"
+    color: "#ef5350"
+    icono: IRON_SWORD
+    particula-maestro: SOUL_FIRE_FLAME
+    descripcion:
+      es:
+        - "<gray>Cazá monstruos. Los de spawner, huevos"
+        - "<gray>y crianza no pagan."
+      en:
+        - "<gray>Hunt monsters. Those from spawners, eggs"
+        - "<gray>or breeding don't pay."
+    pagos:
+      matar:
+        ZOMBIE: [0.25, 8]
+        HUSK: [0.25, 8]
+        DROWNED: [0.2, 7]
+        ZOMBIE_VILLAGER: [0.25, 8]
+        SKELETON: [0.25, 8]
+        STRAY: [0.25, 8]
+        BOGGED: [0.25, 8]
+        CREEPER: [0.3, 9]
+        SPIDER: [0.2, 7]
+        CAVE_SPIDER: [0.2, 7]
+        WITCH: [0.3, 10]
+        PILLAGER: [0.4, 12]
+        VINDICATOR: [0.6, 15]
+        EVOKER: [2, 40]
+        RAVAGER: [2, 40]
+        PHANTOM: [0.4, 10]
+        ENDERMAN: [0.1, 4]
+        SLIME: [0.03, 1]
+        MAGMA_CUBE: [0.03, 1]
+        BLAZE: [0.3, 10]
+        GHAST: [1, 25]
+        WITHER_SKELETON: [0.8, 20]
+        HOGLIN: [0.3, 9]
+        PIGLIN_BRUTE: [0.8, 20]
+        ZOMBIFIED_PIGLIN: [0.01, 0.5]
+        GUARDIAN: [0.05, 2]
+        ELDER_GUARDIAN: [5, 100]
+        SHULKER: [0.5, 12]
+        BREEZE: [0.6, 15]
+        SILVERFISH: [0.02, 1]
+        ENDERMITE: [0.02, 1]
+        WARDEN: [15, 300]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Golpe firme", en: "<yellow>Firm Strike"}, tipo: POCION, efecto: strength, nivel: 0, segundos: 6, icono: GOLDEN_SWORD,
+            descripcion: {es: ["<gray>Fuerza I unos segundos tras cada presa."], en: ["<gray>Strength I for a few seconds after each kill."]}}
+        b: {nombre: {es: "<yellow>Despojos", en: "<yellow>Spoils"}, tipo: DOBLE_DROP, probabilidad: 15, icono: ROTTEN_FLESH, objetivos: ["*"],
+            descripcion: {es: ["<gray>15% de doble drop de los mobs."], en: ["<gray>15% double mob drops."]}}
+      20:
+        a: {nombre: {es: "<yellow>Piel dura", en: "<yellow>Tough Skin"}, tipo: POCION, efecto: resistance, nivel: 0, segundos: 6, icono: IRON_CHESTPLATE,
+            descripcion: {es: ["<gray>Resistencia I unos segundos tras cada presa."], en: ["<gray>Resistance I for a few seconds after each kill."]}}
+        b: {nombre: {es: "<yellow>Rastreador", en: "<yellow>Tracker"}, tipo: MAS_XP, porcentaje: 10, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+10% de experiencia de cazador."], en: ["<gray>+10% hunter experience."]}}
+      30:
+        a: {nombre: {es: "<yellow>Instinto", en: "<yellow>Instinct"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: SPYGLASS,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Presa marcada<gray>."], en: ["<gray>50% more chance of <gold>Marked Prey<gray>."]}}
+        b: {nombre: {es: "<yellow>Recompensa", en: "<yellow>Bounty"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero cazando."], en: ["<gray>+10% money from hunting."]}}
+      40:
+        a: {nombre: {es: "<yellow>Acecho", en: "<yellow>Stalk"}, tipo: POCION, efecto: speed, nivel: 0, segundos: 6, icono: FEATHER,
+            descripcion: {es: ["<gray>Velocidad I unos segundos tras cada presa."], en: ["<gray>Speed I for a few seconds after each kill."]}}
+        b: {nombre: {es: "<yellow>Botín grande", en: "<yellow>Big Loot"}, tipo: DOBLE_DROP, probabilidad: 25, icono: BONE, objetivos: ["*"],
+            descripcion: {es: ["<gray>25% de doble drop de los mobs."], en: ["<gray>25% double mob drops."]}}
+      50:
+        a: {nombre: {es: "<gold>Furia del maestro", en: "<gold>Master's Fury"}, tipo: POCION, efecto: strength, nivel: 1, segundos: 6, icono: NETHERITE_SWORD,
+            descripcion: {es: ["<gray>Fuerza II unos segundos tras cada presa."], en: ["<gray>Strength II for a few seconds after each kill."]}}
+        b: {nombre: {es: "<gold>Caza mayor", en: "<gold>Big Game"}, tipo: MAS_DINERO, porcentaje: 15, icono: GOLD_INGOT,
+            descripcion: {es: ["<gray>+15% de dinero cazando."], en: ["<gray>+15% money from hunting."]}}
+    momento:
+      nombre: {es: "<red>✦ Presa marcada", en: "<red>✦ Marked Prey"}
+      mensaje: {es: "<yellow>Un monstruo cercano brilla: cazalo para un premio grande", en: "<yellow>A nearby monster glows: hunt it for a big reward"}
+      probabilidad: 1.5
+      segundos: 40
+      multiplicador: 1.5
+      marcar-presa: true
+      presa-dinero: 8
+      presa-xp: 200
+      particula: CRIT
+      sonido: entity.arrow.hit_player
+      recompensas: ["ARROW 16 50"]
+    bonus-del-dia:
+      - {nombre: {es: "Zombis", en: "Zombies"}, objetivos: [ZOMBIE, HUSK, DROWNED, ZOMBIE_VILLAGER]}
+      - {nombre: {es: "Esqueletos", en: "Skeletons"}, objetivos: [SKELETON, STRAY, BOGGED]}
+      - {nombre: {es: "Creepers", en: "Creepers"}, objetivos: [CREEPER]}
+      - {nombre: {es: "Arañas", en: "Spiders"}, objetivos: [SPIDER, CAVE_SPIDER]}
+
+  pescador:
+    nombre: {es: "<#4fc3f7>⚓ Pescador", en: "<#4fc3f7>⚓ Fisher"}
+    alias: [fisher, fisherman, fishing]
+    simbolo: "⚓"
+    color: "#4fc3f7"
+    icono: FISHING_ROD
+    particula-maestro: NAUTILUS
+    descripcion:
+      es:
+        - "<gray>Pescá peces y tesoros."
+      en:
+        - "<gray>Catch fish and treasure."
+    pagos:
+      pescar:
+        COD: [0.25, 15]
+        SALMON: [0.3, 16]
+        TROPICAL_FISH: [0.6, 22]
+        PUFFERFISH: [0.5, 20]
+        "*": [0.35, 18]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Paciencia", en: "<yellow>Patience"}, tipo: PESCA_RAPIDA, porcentaje: 15, icono: CLOCK,
+            descripcion: {es: ["<gray>15% menos espera al pescar."], en: ["<gray>15% less waiting while fishing."]}}
+        b: {nombre: {es: "<yellow>Aprendiz de muelle", en: "<yellow>Dock Apprentice"}, tipo: MAS_XP, porcentaje: 10, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+10% de experiencia de pescador."], en: ["<gray>+10% fisher experience."]}}
+      20:
+        a: {nombre: {es: "<yellow>Red doble", en: "<yellow>Double Net"}, tipo: DOBLE_DROP, probabilidad: 10, icono: COD, objetivos: [COD, SALMON],
+            descripcion: {es: ["<gray>10% de pescar el doble de bacalao o salmón."], en: ["<gray>10% chance to catch double cod or salmon."]}}
+        b: {nombre: {es: "<yellow>Suerte del mar", en: "<yellow>Luck of the Sea"}, tipo: POCION, efecto: luck, nivel: 0, segundos: 30, icono: RABBIT_FOOT,
+            descripcion: {es: ["<gray>Suerte mientras pescás (más tesoros)."], en: ["<gray>Luck while fishing (more treasure)."]}}
+      30:
+        a: {nombre: {es: "<yellow>Lectura del agua", en: "<yellow>Reading the Water"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: HEART_OF_THE_SEA,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Cardumen<gray>."], en: ["<gray>50% more chance of <gold>School of Fish<gray>."]}}
+        b: {nombre: {es: "<yellow>Pescadería", en: "<yellow>Fish Market"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero pescando."], en: ["<gray>+10% money from fishing."]}}
+      40:
+        a: {nombre: {es: "<yellow>Mano rápida", en: "<yellow>Quick Hands"}, tipo: PESCA_RAPIDA, porcentaje: 25, icono: FISHING_ROD,
+            descripcion: {es: ["<gray>25% menos espera al pescar."], en: ["<gray>25% less waiting while fishing."]}}
+        b: {nombre: {es: "<yellow>Pesca abundante", en: "<yellow>Abundant Catch"}, tipo: DOBLE_DROP, probabilidad: 15, icono: SALMON, objetivos: ["*"],
+            descripcion: {es: ["<gray>15% de pescar el doble (lo que se apila)."], en: ["<gray>15% chance to catch double (stackable items)."]}}
+      50:
+        a: {nombre: {es: "<gold>Gracia del delfín", en: "<gold>Dolphin's Grace"}, tipo: POCION, efecto: dolphins_grace, nivel: 0, segundos: 15, icono: TRIDENT,
+            descripcion: {es: ["<gray>Gracia del delfín tras cada pesca."], en: ["<gray>Dolphin's grace after each catch."]}}
+        b: {nombre: {es: "<gold>Lobo de mar", en: "<gold>Sea Wolf"}, tipo: PESCA_RAPIDA, porcentaje: 35, icono: NAUTILUS_SHELL,
+            descripcion: {es: ["<gray>35% menos espera al pescar."], en: ["<gray>35% less waiting while fishing."]}}
+    momento:
+      nombre: {es: "<aqua>✦ Cardumen", en: "<aqua>✦ School of Fish"}
+      mensaje: {es: "<yellow>Pescás mucho más rápido y cobrás el doble durante 45 segundos", en: "<yellow>Fish much faster and earn double for 45 seconds"}
+      probabilidad: 4
+      segundos: 45
+      multiplicador: 2
+      pesca-rapida: true
+      particula: FISHING
+      sonido: entity.dolphin.play
+      recompensas: ["NAME_TAG 1 10", "NAUTILUS_SHELL 1 15"]
+    bonus-del-dia:
+      - {nombre: {es: "Bacalao", en: "Cod"}, objetivos: [COD]}
+      - {nombre: {es: "Salmón", en: "Salmon"}, objetivos: [SALMON]}
+      - {nombre: {es: "Peces raros", en: "Rare fish"}, objetivos: [TROPICAL_FISH, PUFFERFISH]}
+
+  constructor:
+    nombre: {es: "<#ffb74d>⚒ Constructor", en: "<#ffb74d>⚒ Builder"}
+    alias: [builder, building]
+    simbolo: "⚒"
+    color: "#ffb74d"
+    icono: BRICKS
+    particula-maestro: END_ROD
+    descripcion:
+      es:
+        - "<gray>Construí. Paga lo que sigue en pie"
+        - "<gray>a los 5 minutos, una vez por lugar."
+      en:
+        - "<gray>Build. Blocks still standing after"
+        - "<gray>5 minutes pay, once per spot."
+    pagos:
+      colocar:
+        "*_PLANKS": [0.03, 2]
+        "*_LOG": [0.02, 1.5]
+        "STRIPPED_*": [0.02, 1.5]
+        "*_STAIRS": [0.03, 2]
+        "*_SLAB": [0.015, 1]
+        "*_WALL": [0.03, 2]
+        "*_FENCE": [0.03, 2]
+        "*_FENCE_GATE": [0.03, 2]
+        "*_DOOR": [0.03, 2]
+        "*_TRAPDOOR": [0.03, 2]
+        BRICKS: [0.04, 2.5]
+        "*_BRICKS": [0.04, 2.5]
+        "*_TILES": [0.04, 2.5]
+        "POLISHED_*": [0.035, 2.2]
+        "SMOOTH_*": [0.035, 2.2]
+        "CUT_*": [0.035, 2.2]
+        "CHISELED_*": [0.04, 2.5]
+        "*_TERRACOTTA": [0.035, 2.2]
+        "*_CONCRETE": [0.035, 2.2]
+        "*_WOOL": [0.03, 2]
+        GLASS: [0.03, 2]
+        "*_STAINED_GLASS": [0.03, 2]
+        GLASS_PANE: [0.02, 1.5]
+        "*_GLASS_PANE": [0.02, 1.5]
+        QUARTZ_BLOCK: [0.04, 2.5]
+        QUARTZ_PILLAR: [0.04, 2.5]
+        BOOKSHELF: [0.05, 3]
+        LANTERN: [0.04, 2.5]
+        SOUL_LANTERN: [0.04, 2.5]
+    talentos:
+      10:
+        a: {nombre: {es: "<yellow>Andamio invisible", en: "<yellow>Invisible Scaffold"}, tipo: POCION, efecto: jump_boost, nivel: 0, segundos: 6, icono: SLIME_BALL,
+            descripcion: {es: ["<gray>Salto I mientras construís."], en: ["<gray>Jump Boost I while building."]}}
+        b: {nombre: {es: "<yellow>Aprendiz de obra", en: "<yellow>Site Apprentice"}, tipo: MAS_XP, porcentaje: 10, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+10% de experiencia de constructor."], en: ["<gray>+10% builder experience."]}}
+      20:
+        a: {nombre: {es: "<yellow>Mate de obra", en: "<yellow>Site Break"}, tipo: MENOS_HAMBRE, probabilidad: 30, icono: BREAD,
+            descripcion: {es: ["<gray>30% menos hambre mientras trabajás."], en: ["<gray>30% less hunger while working."]}}
+        b: {nombre: {es: "<yellow>Ir y venir", en: "<yellow>Back and Forth"}, tipo: POCION, efecto: speed, nivel: 0, segundos: 6, icono: LEATHER_BOOTS,
+            descripcion: {es: ["<gray>Velocidad I mientras construís."], en: ["<gray>Speed I while building."]}}
+      30:
+        a: {nombre: {es: "<yellow>Musa", en: "<yellow>Muse"}, tipo: MAS_MOMENTOS, porcentaje: 50, icono: AMETHYST_SHARD,
+            descripcion: {es: ["<gray>50% más probabilidad de <gold>Inspiración<gray>."], en: ["<gray>50% more chance of <gold>Inspiration<gray>."]}}
+        b: {nombre: {es: "<yellow>Presupuesto", en: "<yellow>Budget"}, tipo: MAS_DINERO, porcentaje: 10, icono: GOLD_NUGGET,
+            descripcion: {es: ["<gray>+10% de dinero construyendo."], en: ["<gray>+10% money from building."]}}
+      40:
+        a: {nombre: {es: "<yellow>Caída suave", en: "<yellow>Soft Landing"}, tipo: POCION, efecto: slow_falling, nivel: 0, segundos: 6, icono: PHANTOM_MEMBRANE,
+            descripcion: {es: ["<gray>Caída lenta mientras construís."], en: ["<gray>Slow falling while building."]}}
+        b: {nombre: {es: "<yellow>Oficio", en: "<yellow>Craft"}, tipo: MAS_XP, porcentaje: 20, icono: EXPERIENCE_BOTTLE,
+            descripcion: {es: ["<gray>+20% de experiencia de constructor."], en: ["<gray>+20% builder experience."]}}
+      50:
+        a: {nombre: {es: "<gold>Arquitecto", en: "<gold>Architect"}, tipo: MAS_DINERO, porcentaje: 15, icono: GOLD_INGOT,
+            descripcion: {es: ["<gray>+15% de dinero construyendo."], en: ["<gray>+15% money from building."]}}
+        b: {nombre: {es: "<gold>Visionario", en: "<gold>Visionary"}, tipo: MAS_MOMENTOS, porcentaje: 100, icono: END_CRYSTAL,
+            descripcion: {es: ["<gray>El doble de probabilidad de <gold>Inspiración<gray>."], en: ["<gray>Double chance of <gold>Inspiration<gray>."]}}
+    momento:
+      nombre: {es: "<light_purple>✦ Inspiración", en: "<light_purple>✦ Inspiration"}
+      mensaje: {es: "<yellow>Lo que coloques en 30 segundos paga el triple", en: "<yellow>Everything you place for 30 seconds pays triple"}
+      probabilidad: 0.4
+      segundos: 30
+      multiplicador: 3
+      particula: END_ROD
+      sonido: block.amethyst_block.resonate
+      recompensas: ["LANTERN 4 40"]
+    bonus-del-dia:
+      - {nombre: {es: "Ladrillos", en: "Bricks"}, objetivos: [BRICKS, "*_BRICKS"]}
+      - {nombre: {es: "Madera", en: "Wood"}, objetivos: ["*_PLANKS", "*_STAIRS", "*_SLAB"]}
+      - {nombre: {es: "Cristal", en: "Glass"}, objetivos: [GLASS, "*_STAINED_GLASS", GLASS_PANE, "*_GLASS_PANE"]}
+      - {nombre: {es: "Hormigón y terracota", en: "Concrete and terracotta"}, objetivos: ["*_CONCRETE", "*_TERRACOTTA"]}

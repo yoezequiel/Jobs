@@ -1,0 +1,267 @@
+# Encargos: cada "rotacion-horas" el tablón cambia y por cada trabajo se ofrecen "por-trabajo" encargos
+# elegidos al azar de esta lista (los mismos para todos). Cada jugador puede tener uno en curso por trabajo
+# y hacer cada encargo una vez por rotación.
+# Son de acciones (nunca de entregar ítems) para que no se puedan completar comprando en la tienda.
+# items: "MATERIAL cantidad". de-noche: true = solo cuenta de noche.
+rotacion-horas: 4
+por-trabajo: 3
+
+encargos:
+  minero:
+    carbon:
+      nombre: {es: "Carbón para la fragua", en: "Coal for the forge"}
+      accion: romper
+      objetivos: [COAL_ORE, DEEPSLATE_COAL_ORE]
+      cantidad: 40
+      minutos: 45
+      dinero: 25
+      xp: 600
+      items: ["TORCH 32"]
+    hierro:
+      nombre: {es: "Pedido del herrero", en: "The blacksmith's order"}
+      accion: romper
+      objetivos: [IRON_ORE, DEEPSLATE_IRON_ORE]
+      cantidad: 24
+      minutos: 60
+      dinero: 35
+      xp: 800
+      items: ["IRON_INGOT 4"]
+    tunel:
+      nombre: {es: "Abrir un túnel", en: "Dig a tunnel"}
+      accion: romper
+      objetivos: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF]
+      cantidad: 600
+      minutos: 40
+      dinero: 30
+      xp: 700
+      items: ["COOKED_BEEF 8"]
+    cobre:
+      nombre: {es: "Cables de cobre", en: "Copper wiring"}
+      accion: romper
+      objetivos: [COPPER_ORE, DEEPSLATE_COPPER_ORE]
+      cantidad: 40
+      minutos: 60
+      dinero: 25
+      xp: 600
+    profundo:
+      nombre: {es: "Bajo el deepslate", en: "Below the deepslate"}
+      accion: romper
+      objetivos: [DEEPSLATE]
+      cantidad: 400
+      minutos: 45
+      dinero: 30
+      xp: 700
+      items: ["GOLDEN_CARROT 6"]
+    joyas:
+      nombre: {es: "Joyería fina", en: "Fine jewelry"}
+      accion: romper
+      objetivos: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE]
+      cantidad: 5
+      minutos: 90
+      dinero: 60
+      xp: 1500
+      items: ["EXPERIENCE_BOTTLE 8"]
+
+  lenador:
+    roble:
+      nombre: {es: "Leña de roble", en: "Oak firewood"}
+      accion: romper
+      objetivos: [OAK_LOG]
+      cantidad: 200
+      minutos: 45
+      dinero: 25
+      xp: 600
+      items: ["APPLE 4"]
+    abeto:
+      nombre: {es: "Vigas de abeto", en: "Spruce beams"}
+      accion: romper
+      objetivos: [SPRUCE_LOG]
+      cantidad: 200
+      minutos: 45
+      dinero: 25
+      xp: 600
+    surtido:
+      nombre: {es: "Depósito de madera", en: "Lumber yard"}
+      accion: romper
+      objetivos: ["*_LOG"]
+      cantidad: 400
+      minutos: 60
+      dinero: 45
+      xp: 1000
+      items: ["GOLDEN_APPLE 1"]
+    exotico:
+      nombre: {es: "Maderas exóticas", en: "Exotic woods"}
+      accion: romper
+      objetivos: [JUNGLE_LOG, ACACIA_LOG, MANGROVE_LOG, CHERRY_LOG, DARK_OAK_LOG]
+      cantidad: 150
+      minutos: 60
+      dinero: 35
+      xp: 800
+    nether:
+      nombre: {es: "Hongos gigantes", en: "Giant fungi"}
+      accion: romper
+      objetivos: [CRIMSON_STEM, WARPED_STEM]
+      cantidad: 120
+      minutos: 60
+      dinero: 35
+      xp: 800
+
+  granjero:
+    trigo:
+      nombre: {es: "Harina para el pueblo", en: "Flour for the village"}
+      accion: cosechar
+      objetivos: [WHEAT]
+      cantidad: 250
+      minutos: 45
+      dinero: 25
+      xp: 600
+      items: ["BONE_MEAL 16"]
+    verduras:
+      nombre: {es: "Feria de verduras", en: "Vegetable fair"}
+      accion: cosechar
+      objetivos: [CARROTS, POTATOES, BEETROOTS]
+      cantidad: 300
+      minutos: 45
+      dinero: 30
+      xp: 700
+    melones:
+      nombre: {es: "Postre de verano", en: "Summer dessert"}
+      accion: romper
+      objetivos: [MELON, PUMPKIN]
+      cantidad: 120
+      minutos: 60
+      dinero: 30
+      xp: 700
+    corral:
+      nombre: {es: "Corral lleno", en: "Full pen"}
+      accion: criar
+      objetivos: ["*"]
+      cantidad: 25
+      minutos: 60
+      dinero: 25
+      xp: 600
+      items: ["LEAD 2"]
+    cana:
+      nombre: {es: "Azúcar y papel", en: "Sugar and paper"}
+      accion: romper
+      objetivos: [SUGAR_CANE]
+      cantidad: 300
+      minutos: 45
+      dinero: 20
+      xp: 500
+
+  cazador:
+    noche:
+      nombre: {es: "Ronda nocturna", en: "Night patrol"}
+      accion: matar
+      objetivos: ["*"]
+      cantidad: 30
+      minutos: 40
+      dinero: 30
+      xp: 700
+      de-noche: true
+      items: ["ARROW 32"]
+    zombis:
+      nombre: {es: "Plaga de zombis", en: "Zombie plague"}
+      accion: matar
+      objetivos: [ZOMBIE, HUSK, DROWNED, ZOMBIE_VILLAGER]
+      cantidad: 25
+      minutos: 60
+      dinero: 25
+      xp: 600
+    esqueletos:
+      nombre: {es: "Huesos para el molino", en: "Bones for the mill"}
+      accion: matar
+      objetivos: [SKELETON, STRAY, BOGGED]
+      cantidad: 20
+      minutos: 60
+      dinero: 25
+      xp: 600
+      items: ["BONE_MEAL 16"]
+    creepers:
+      nombre: {es: "Desactivar creepers", en: "Defuse creepers"}
+      accion: matar
+      objetivos: [CREEPER]
+      cantidad: 12
+      minutos: 60
+      dinero: 30
+      xp: 700
+    nether:
+      nombre: {es: "Expedición al Nether", en: "Nether expedition"}
+      accion: matar
+      objetivos: [BLAZE, WITHER_SKELETON, GHAST, PIGLIN_BRUTE, HOGLIN]
+      cantidad: 10
+      minutos: 90
+      dinero: 50
+      xp: 1200
+      items: ["GOLDEN_APPLE 1"]
+
+  pescador:
+    bacalao:
+      nombre: {es: "Pescado del día", en: "Catch of the day"}
+      accion: pescar
+      objetivos: [COD]
+      cantidad: 30
+      minutos: 45
+      dinero: 25
+      xp: 600
+    salmon:
+      nombre: {es: "Salmón para la cena", en: "Salmon for dinner"}
+      accion: pescar
+      objetivos: [SALMON]
+      cantidad: 15
+      minutos: 45
+      dinero: 25
+      xp: 600
+    raros:
+      nombre: {es: "Acuario", en: "Aquarium"}
+      accion: pescar
+      objetivos: [TROPICAL_FISH, PUFFERFISH]
+      cantidad: 5
+      minutos: 60
+      dinero: 30
+      xp: 700
+      items: ["NAME_TAG 1"]
+    jornada:
+      nombre: {es: "Jornada en el muelle", en: "A day at the dock"}
+      accion: pescar
+      objetivos: ["*"]
+      cantidad: 50
+      minutos: 60
+      dinero: 40
+      xp: 900
+
+  constructor:
+    muro:
+      nombre: {es: "Levantar un muro", en: "Raise a wall"}
+      accion: colocar
+      objetivos: ["*_BRICKS", BRICKS, "*_WALL"]
+      cantidad: 200
+      minutos: 60
+      dinero: 25
+      xp: 600
+    casa:
+      nombre: {es: "Una casa de madera", en: "A wooden house"}
+      accion: colocar
+      objetivos: ["*_PLANKS", "*_LOG", "*_STAIRS", "*_SLAB", "*_DOOR", "*_FENCE"]
+      cantidad: 300
+      minutos: 60
+      dinero: 30
+      xp: 700
+      items: ["LANTERN 4"]
+    ventanales:
+      nombre: {es: "Ventanales", en: "Big windows"}
+      accion: colocar
+      objetivos: [GLASS, "*_STAINED_GLASS", GLASS_PANE, "*_GLASS_PANE"]
+      cantidad: 120
+      minutos: 60
+      dinero: 25
+      xp: 600
+    color:
+      nombre: {es: "Obra con color", en: "Colorful build"}
+      accion: colocar
+      objetivos: ["*_CONCRETE", "*_TERRACOTTA", "*_WOOL"]
+      cantidad: 250
+      minutos: 60
+      dinero: 30
+      xp: 700

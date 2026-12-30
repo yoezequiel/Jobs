@@ -1,0 +1,110 @@
+# Jobs — configuración general. Los trabajos se configuran en trabajos.yml,
+# los encargos en encargos.yml y el objetivo semanal en comunidad.yml.
+
+# Idioma de mensajes y menús: es o en. También: /trabajos admin idioma <es|en> (o /jobs admin language <es|en>).
+# Los comandos funcionan siempre en los dos idiomas.
+idioma: es
+
+# Cuántos trabajos puede tener activos un jugador a la vez.
+max-trabajos: 2
+# Después de salir de un trabajo, cuántos minutos tiene que esperar para unirse a otro.
+espera-cambio-minutos: 30
+# Mundos donde no se cobra nada (arenas de duelos, minijuegos, etc.).
+mundos-desactivados:
+  - duelos_arenas
+# Cada cuántos segundos se deposita lo ganado (se muestra en la barra de acción).
+pago-cada-segundos: 60
+guardar-cada-minutos: 5
+# Zona horaria para el cambio de día (bonus del día, cansancio) y de semana (objetivo comunitario).
+zona-horaria: America/Argentina/Buenos_Aires
+# Comando que ejecuta el botón "Volver" del menú principal (vacío = cerrar).
+boton-volver: menu
+anunciar-bonus-al-entrar: true
+
+nivel-maximo: 50
+# Experiencia para pasar del nivel N al N+1 = base * N ^ exponente
+xp:
+  base: 100
+  exponente: 1.35
+
+prestigio:
+  maximo: 5
+  # % de dinero extra permanente por cada estrella en ese trabajo.
+  bonus-por-estrella: 2
+  # Comandos de consola al prestigiar. {jugador} {trabajo} {estrellas}
+  comandos: []
+
+# Racha: mientras trabajás sin parar sube hasta "maximo". Si parás, se pierde de a poco.
+racha:
+  maximo: 1.5
+  acciones-para-maximo: 200
+  segundos-gracia: 8
+  perdida-por-segundo: 4
+
+# Cansancio: los primeros minutos del día pagan completo; después baja hasta "minimo".
+cansancio:
+  minutos-completos: 60
+  minutos-minimo: 180
+  minimo: 0.3
+
+# Mercado: el trabajo que hace mucha gente paga menos y el que no hace nadie, más.
+mercado:
+  minimo: 0.7
+  maximo: 1.4
+  # Con menos gente trabajando el efecto es proporcionalmente menor.
+  jugadores-para-efecto-completo: 6
+  # Cuenta como "trabajando" quien hizo algo de ese trabajo en estos minutos.
+  ventana-minutos: 5
+  # Qué tan rápido se mueve hacia el valor nuevo cada minuto (0-1).
+  suavizado: 0.25
+
+bonus-del-dia:
+  multiplicador: 2
+
+afk:
+  # Sin mover la vista ni caminar durante estos segundos = no cobra.
+  segundos-quieto: 90
+
+momentos:
+  # Espera mínima entre dos momentos especiales del mismo jugador.
+  espera-segundos: 120
+
+constructor:
+  # Lo colocado paga si sigue en pie después de estos segundos.
+  segundos-en-pie: 300
+
+# Mobs que no pagan al matarlos, según cómo aparecieron.
+spawn-sin-pago:
+  - SPAWNER
+  - SPAWNER_EGG
+  - BREEDING
+  - EGG
+  - DISPENSE_EGG
+  - BUILD_IRONGOLEM
+  - BUILD_SNOWMAN
+  - BUILD_WITHER
+  - COMMAND
+  - CUSTOM
+  - NETHER_PORTAL
+
+recompensas-nivel:
+  # Dinero al subir de nivel = nivel * esto.
+  dinero-por-nivel: 2
+  # Premios en niveles concretos. items: "MATERIAL cantidad". comandos: {jugador} {trabajo} {nivel}
+  hitos:
+    10:
+      items: ["EXPERIENCE_BOTTLE 8"]
+      mensaje: {es: "<gray>Premio de nivel 10: <white>8 botellas de experiencia", en: "<gray>Level 10 reward: <white>8 bottles o' enchanting"}
+    20:
+      items: ["GOLDEN_APPLE 2"]
+      mensaje: {es: "<gray>Premio de nivel 20: <white>2 manzanas doradas", en: "<gray>Level 20 reward: <white>2 golden apples"}
+    30:
+      items: ["DIAMOND 3"]
+      mensaje: {es: "<gray>Premio de nivel 30: <white>3 diamantes", en: "<gray>Level 30 reward: <white>3 diamonds"}
+    40:
+      items: ["ENCHANTED_GOLDEN_APPLE 1"]
+      mensaje: {es: "<gray>Premio de nivel 40: <white>1 manzana de Notch", en: "<gray>Level 40 reward: <white>1 enchanted golden apple"}
+    50:
+      items: ["NETHERITE_SCRAP 2"]
+      comandos: []
+      mensaje: {es: "<gray>Premio de nivel máximo: <white>2 fragmentos de netherite <gray>y partículas de maestro mientras trabajás", en: "<gray>Max level reward: <white>2 netherite scrap <gray>and master particles while you work"}
